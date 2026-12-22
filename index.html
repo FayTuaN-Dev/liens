@@ -28,18 +28,24 @@
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
+    min-height: 100vh; margin: 0;
     font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--texte); line-height: 1.45;
-    background: var(--fond) url("images/decor.jpg") center / cover fixed no-repeat;
-    display: flex; justify-content: center; padding: 18px 16px 44px;
+    background: var(--fond) url("images/decor.jpg") center / cover fixed no-repeat;   /* le décor reste sur les côtés */
+    display: flex; justify-content: center;
   }
   body::before {
     content: ""; position: fixed; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(9, 15, 12, .5), rgba(9, 15, 12, .86) 55%);
-    backdrop-filter: blur(4px);
+    background: linear-gradient(180deg, rgba(9, 15, 12, .35), rgba(9, 15, 12, .65));
   }
-  main { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+  main {                                      /* couleur unie au milieu */
+    --vitre: #18261e; --vitre-haut: #213328;
+    width: 100%; max-width: 480px; min-height: 100vh; padding: 18px 16px 44px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: #111b16;
+    border-inline: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 0 60px rgba(0, 0, 0, .55);
+  }
   a { color: inherit; }
   svg.i { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
