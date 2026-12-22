@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faytuan & Elyne</title>
+<meta name="description" content="Faytuan et Elyne, son IA qui stream : tous les liens (Twitch, YouTube, TikTok, Discord…).">
+<meta property="og:title" content="Faytuan & Elyne">
+<meta property="og:description" content="Streams osu! et Slay the Spire 2 avec Elyne, une IA qui joue et discute avec son chat.">
+<meta property="og:image" content="images/faytuan.png">
+<meta name="theme-color" content="#14201a">
+<link rel="icon" href="images/faytuan.png">
+<style>
+  :root {
+    --fond: #101a15;
+    --vitre: rgba(16, 26, 21, .62);
+    --vitre-bord: rgba(255, 255, 255, .14);
+    --texte: #f2f5ee;
+    --doux: #b9c7b9;
+    --ambre: #f4a259;      /* la lumière du décor */
+    --feuille: #7fd36b;    /* ses plantes */
+    --prune: #9b6bd6;      /* le plaid violet */
+    --ombre: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texte);
+    background: var(--fond) url("images/decor.jpg") center / cover fixed no-repeat;
+    display: flex; justify-content: center;
+    padding: 28px 16px 40px;
+    line-height: 1.4;
+  }
+  body::before {            /* voile : le décor reste visible mais le texte se lit */
+    content: ""; position: fixed; inset: 0;
+    background: linear-gradient(180deg, rgba(10, 16, 13, .55), rgba(10, 16, 13, .82));
+    backdrop-filter: blur(3px);
+    z-index: -1;
+  }
+  main { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
+
+  header { text-align: center; padding-top: 6px; }
+  .duo { display: flex; justify-content: center; align-items: center; margin-bottom: 14px; }
+  .avatar {
+    width: 112px; height: 112px; border-radius: 50%;
+    border: 3px solid var(--ambre);
+    background: #1d2c24; box-shadow: var(--ombre);
+    object-fit: cover; display: grid; place-items: center;
+  }
+  .avatar.elyne {
+    margin-left: -18px; border-color: var(--prune);
+    font-size: 40px; font-weight: 700; color: var(--prune);
+    background: radial-gradient(circle at 30% 25%, #2b2340, #181427);
+  }
+  h1 { font-size: 1.7rem; letter-spacing: .01em; }
+  h1 span { color: var(--ambre); }
+  .phrase { color: var(--doux); margin-top: 6px; font-size: .98rem; }
+  .horaires {
+    display: inline-flex; gap: 8px; align-items: center; margin-top: 12px;
+    padding: 6px 14px; border-radius: 999px; font-size: .86rem;
+    background: var(--vitre); border: 1px solid var(--vitre-bord);
+  }
+  .horaires i { width: 8px; height: 8px; border-radius: 50%; background: var(--feuille); box-shadow: 0 0 8px var(--feuille); }
+
+  a.lien {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 16px;
+    color: var(--texte); text-decoration: none; font-weight: 600; font-size: 1.04rem;
+    background: var(--vitre); border: 1px solid var(--vitre-bord);
+    backdrop-filter: blur(10px); box-shadow: var(--ombre);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  a.lien:hover, a.lien:focus-visible { transform: translateY(-2px); border-color: var(--ambre); background: rgba(28, 44, 35, .78); outline: none; }
+  a.lien svg { width: 26px; height: 26px; flex: none; fill: var(--ambre); }
+  a.lien small { display: block; font-weight: 400; color: var(--doux); font-size: .8rem; margin-top: 1px; }
+  a.lien .fleche { margin-left: auto; color: var(--doux); }
+  a.lien.principal { background: linear-gradient(135deg, rgba(155, 107, 214, .85), rgba(120, 80, 190, .85)); border-color: rgba(255, 255, 255, .3); }
+  a.lien.principal svg { fill: #fff; }
+  a.lien.principal small { color: #efe6ff; }
+
+  .carte {
+    padding: 18px; border-radius: 16px; background: var(--vitre);
+    border: 1px solid var(--vitre-bord); backdrop-filter: blur(10px); box-shadow: var(--ombre);
+  }
+  .carte h2 { font-size: 1.05rem; margin-bottom: 8px; color: var(--feuille); }
+  .carte p { color: var(--doux); font-size: .93rem; }
+  .carte code { color: var(--ambre); background: rgba(0, 0, 0, .3); padding: 1px 6px; border-radius: 6px; }
+
+  footer { text-align: center; color: var(--doux); font-size: .78rem; opacity: .8; margin-top: 6px; }
+  @media (prefers-reduced-motion: reduce) { a.lien { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="duo">
+      <img class="avatar" src="images/faytuan.png" alt="Faytuan" width="112" height="112">
+      <!-- Elyne : remplace ce bloc par <img class="avatar elyne" src="images/elyne.png" alt="Elyne"> quand son image sera prête -->
+      <div class="avatar elyne" aria-label="Elyne">E</div>
+    </div>
+    <h1>Faytuan <span>&amp;</span> Elyne</h1>
+    <p class="phrase">Streamer, et Elyne, mon IA qui joue et discute avec le chat.</p>
+    <div class="horaires"><i></i> Streams du lundi au samedi, 19h30</div>
+  </header>
+
+  <a class="lien principal" href="https://www.twitch.tv/faytuan" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 2 6v14h5v3h3l3-3h4l5-5V2H4Zm16 12-3 3h-5l-3 3v-3H6V4h14v10Zm-3-7h-2v5h2V7Zm-5 0h-2v5h2V7Z"/></svg>
+    <span>Rejoins le live<small>Twitch · twitch.tv/faytuan</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://www.youtube.com/@FayTuaN_Y" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800C22 15.200 22 12 22 12s0-3.200-.4-4.800ZM10 15V9l5.200 3L10 15Z"/></svg>
+    <span>YouTube<small>Vidéos et replays</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://www.tiktok.com/@faytuan?lang=fr" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2.800-2.800c.3 0 .6 0 .8.100V9.200a6 6 0 1 0 5.200 5.900V8.500a7.300 7.300 0 0 0 4.200 1.300V6.600A4.300 4.300 0 0 1 16.600 2Z"/></svg>
+    <span>TikTok<small>Les meilleurs moments</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://discord.gg/QCtAXmkrc" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 5.400A16 16 0 0 0 15.600 4.200l-.5 1a14.800 14.800 0 0 0-4.200 0l-.5-1a16 16 0 0 0-3.900 1.200C4 9.100 3.300 12.700 3.600 16.200A16 16 0 0 0 8.400 18.600l1-1.600c-.6-.2-1.100-.5-1.600-.9l.4-.3a11.500 11.500 0 0 0 9.600 0l.4.300c-.5.400-1 .7-1.600.9l1 1.600a16 16 0 0 0 4.800-2.400c.4-4.100-.7-7.700-2.900-10.800ZM9.300 14c-.9 0-1.600-.8-1.600-1.800S8.400 10.400 9.300 10.400s1.600.8 1.600 1.800S10.200 14 9.300 14Zm5.400 0c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800S15.600 14 14.700 14Z"/></svg>
+    <span>Discord<small>Rejoins la communauté</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://x.com/FayTuaNTtv" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.300L5.300 21H2.200l7.200-8.300L1.800 3h6.400l4.400 5.800L17.800 3Zm-1.100 16.200h1.700L7.300 4.700H5.500l11.200 14.500Z"/></svg>
+    <span>X<small>Annonces et coulisses</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://www.instagram.com/faytuan_officiel/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.800 2h8.400A5.800 5.800 0 0 1 22 7.800v8.400a5.800 5.800 0 0 1-5.800 5.800H7.800A5.800 5.800 0 0 1 2 16.200V7.800A5.800 5.800 0 0 1 7.800 2Zm-.2 2A3.600 3.600 0 0 0 4 7.600v8.800A3.600 3.600 0 0 0 7.600 20h8.800a3.600 3.600 0 0 0 3.600-3.600V7.600A3.600 3.600 0 0 0 16.400 4H7.600ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z"/></svg>
+    <span>Instagram<small>Photos et stories</small></span><span class="fleche">›</span>
+  </a>
+
+  <a class="lien" href="https://livio-ochre.vercel.app/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.600 13.400a1 1 0 0 1 0-1.400l3-3a3.500 3.500 0 0 1 5 5l-1.800 1.800-1.400-1.400 1.800-1.800a1.500 1.500 0 0 0-2.200-2.200l-3 3a1 1 0 0 1-1.400 0Zm2.800-2.800a1 1 0 0 1 0 1.400l-3 3a3.500 3.500 0 0 1-5-5l1.800-1.800 1.400 1.400-1.800 1.800a1.500 1.500 0 0 0 2.200 2.200l3-3a1 1 0 0 1 1.400 0Z"/></svg>
+    <span>Mon site<small>livio-ochre.vercel.app</small></span><span class="fleche">›</span>
+  </a>
+
+  <section class="carte">
+    <h2>Qui est Elyne ?</h2>
+    <p>Elyne est une IA qui stream avec moi. Elle joue à <strong>osu!</strong> et <strong>Slay the Spire 2</strong>, discute avec le chat et apprend au fil des lives.
+       Propose-lui une carte osu! avec <code>!map</code> suivi d'un nom ou d'un lien.</p>
+  </section>
+
+  <footer>Faytuan &amp; Elyne</footer>
+</main>
+</body>
+</html>
