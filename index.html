@@ -26,7 +26,7 @@
     --doux: #b7c6b8;
     --ambre: #f4a259;      /* la lumière du décor */
     --feuille: #7fd36b;    /* ses plantes */
-    --prune: #a77be0;      /* le plaid violet */
+    --prune: #8cc4ff;      /* le plaid violet */
     --direct: #ff4d5e;
     --ombre: 0 12px 32px rgba(0, 0, 0, .38);
     --rayon: 18px;
@@ -72,9 +72,7 @@
     background: #1d2c24; box-shadow: var(--ombre); object-fit: cover;
   }
   .avatar.elyne {
-    margin-left: -20px; border-color: var(--prune); display: grid; place-items: center;
-    font-size: 42px; font-weight: 700; color: var(--prune);
-    background: radial-gradient(circle at 30% 25%, #31274a, #181427);
+    margin-left: -20px; border-color: var(--prune);
   }
   h1 { font-size: 1.75rem; letter-spacing: .01em; }
   h1 span { color: var(--ambre); }
@@ -122,10 +120,10 @@
   .btn.violet { background: linear-gradient(135deg, #9d6df0, #7a4fd0); border-color: rgba(255,255,255,.3); color: #fff; }
 
   /* Elyne */
-  .elyne-carte { padding: 18px; display: flex; gap: 14px; align-items: flex-start;
-    background: linear-gradient(135deg, rgba(60, 40, 100, .55), var(--vitre)); }
-  .elyne-carte .mini { width: 64px; height: 64px; border-radius: 50%; flex: none; border: 2px solid var(--prune);
-    display: grid; place-items: center; font-size: 28px; font-weight: 700; color: var(--prune); background: #1c1530; }
+  .elyne-carte { padding: 0; display: block;
+    background: linear-gradient(135deg, rgba(40, 70, 120, .5), var(--vitre)); }
+  .elyne-carte img.art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 12%; }
+  .elyne-carte .texte { padding: 16px 18px 18px; }
   .elyne-carte h3 { font-size: 1.05rem; margin-bottom: 4px; }
   .elyne-carte p { color: var(--doux); font-size: .92rem; }
   code { color: var(--ambre); background: rgba(0,0,0,.35); padding: 1px 7px; border-radius: 6px; font-size: .9em; }
@@ -220,8 +218,7 @@
   <header>
     <div class="duo">
       <img class="avatar" src="images/faytuan.png" alt="Faytuan" width="118" height="118">
-      <!-- Elyne : remplace ce bloc par <img class="avatar elyne" src="images/elyne.png" alt="Elyne"> quand son image sera prête -->
-      <div class="avatar elyne" aria-label="Elyne">E</div>
+      <img class="avatar elyne" src="images/elyne_avatar.jpg" alt="Elyne" width="118" height="118">
     </div>
     <h1>Faytuan <span>&amp;</span> Elyne</h1>
     <p class="bio"><b>Streamer</b> · osu! · Slay the Spire 2<br>Elyne, mon IA, joue et discute avec le chat</p>
@@ -257,8 +254,8 @@
   </section>
 
   <section class="carte elyne-carte">
-    <div class="mini">E</div>
-    <div>
+    <img class="art" src="images/elyne.jpg" alt="Elyne, dessin de son avatar" loading="lazy">
+    <div class="texte">
       <h3>Elyne, l'IA qui stream</h3>
       <p>Elle joue à <b>osu!</b> et à <b>Slay the Spire 2</b>, répond au chat et apprend de ses parties, en direct. Tape <code>!map</code> suivi d'un nom ou d'un lien osu! pour lui proposer une carte.</p>
       <button class="btn petit" id="copier-map" type="button">Copier « !map » pour le chat</button>
