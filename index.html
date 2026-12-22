@@ -340,6 +340,7 @@
   var HEURE = 19, MINUTE = 30;                       // heure des streams (Paris)
   var JEUX = { 1: "osu!", 2: "Slay the Spire 2", 3: "osu!", 4: "Slay the Spire 2", 5: "osu!", 6: "osu!" };  // 0 = dimanche (pas de stream)
   var FAYTUAN = { 1: "matin ou après-midi", 3: "matin ou après-midi", 5: "matin ou après-midi" };   // en général ; le détail est dans le planning visuel
+  var SNAPWIDGET = "";   // adresse du widget SnapWidget (https://snapwidget.com/embed/123456) : les photos arrivent toutes seules
   var PHOTOS = [];   // ex. ["images/insta/1.jpg", "images/insta/2.jpg", ...] : tes propres photos, 6 ou 9 de préférence
   var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   // ------------------------------------------------------------------------------------------
@@ -410,7 +411,13 @@
 
   // photos Instagram
   var zone = $("photos");
-  if (PHOTOS.length) {
+  if (/^https:\/\/snapwidget\.com\/embed\/\d+$/.test(SNAPWIDGET)) {
+    var cadre = document.createElement("iframe");
+    cadre.src = SNAPWIDGET; cadre.className = "snapwidget-widget"; cadre.title = "Dernières photos Instagram"; cadre.loading = "lazy";
+    cadre.setAttribute("allowtransparency", "true"); cadre.setAttribute("scrolling", "no"); cadre.setAttribute("frameborder", "0");
+    cadre.style.cssText = "border:0;overflow:hidden;width:100%;aspect-ratio:1;display:block";
+    zone.appendChild(cadre);
+  } else if (PHOTOS.length) {
     var grille = document.createElement("div"); grille.className = "insta-grille";
     PHOTOS.forEach(function (src) {
       var a = document.createElement("a"); a.href = "https://www.instagram.com/faytuan_officiel/"; a.target = "_blank"; a.rel = "noopener";
