@@ -143,7 +143,8 @@
   table.plan { width: 100%; border-collapse: collapse; }
   table.plan td { padding: 8px 4px; border-bottom: 1px solid var(--bord); }
   table.plan tr:last-child td { border: 0; }
-  table.plan td:last-child { text-align: right; color: var(--texte); font-weight: 600; }
+  table.plan td { font-size: .88rem; }
+  table.plan td + td { text-align: right; color: var(--texte); font-weight: 600; padding-left: 8px; }
   table.plan tr.aujourdhui td { color: var(--feuille); }
 
   /* vidéo */
@@ -215,7 +216,7 @@
       <a href="https://discord.gg/QCtAXmkrc" target="_blank" rel="noopener" aria-label="Discord"><svg class="i"><use href="#discord"/></svg></a>
       <a href="https://x.com/FayTuaNTtv" target="_blank" rel="noopener" aria-label="X"><svg class="i"><use href="#x"/></svg></a>
       <a href="https://www.instagram.com/faytuan_officiel/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#insta"/></svg></a>
-      <a href="https://livio-ochre.vercel.app/" target="_blank" rel="noopener" aria-label="Mon site"><svg class="i"><use href="#lien"/></svg></a>
+      <a href="https://livio-ochre.vercel.app/share.html?t=a9519266-d1f8-478b-bd39-600f70a86223" target="_blank" rel="noopener" aria-label="Planning de la semaine"><svg class="i"><use href="#lien"/></svg></a>
     </nav>
   </header>
 
@@ -230,7 +231,7 @@
       </div>
     </div>
     <div class="lecteur" id="lecteur"></div>
-    <div class="prochain"><svg class="i"><use href="#agenda"/></svg><span id="prochain">Prochain live : …</span></div>
+    <div class="prochain"><svg class="i"><use href="#agenda"/></svg><span id="prochain">Prochain live d'Elyne : …</span></div>
     <div class="boutons">
       <a class="btn violet" href="https://www.twitch.tv/faytuan" target="_blank" rel="noopener"><svg class="i"><use href="#twitch"/></svg>Suivre</a>
       <a class="btn" href="https://discord.gg/QCtAXmkrc" target="_blank" rel="noopener"><svg class="i"><use href="#discord"/></svg>Discord</a>
@@ -245,11 +246,12 @@
     </div>
   </section>
 
-  <details>
+  <details open>
     <summary><svg class="i"><use href="#agenda"/></svg>Planning de la semaine</summary>
     <div class="contenu">
+      <a class="btn violet" style="margin-bottom:12px" href="https://livio-ochre.vercel.app/share.html?t=a9519266-d1f8-478b-bd39-600f70a86223" target="_blank" rel="noopener"><svg class="i"><use href="#agenda"/></svg>Voir le planning de la semaine</a>
       <table class="plan" id="plan"></table>
-      <p>Tous les streams démarrent à <b>19h30</b> (heure de Paris).</p>
+      <p><b>Elyne</b> joue chaque soir à <b>19h30</b> (heure de Paris), que je sois là ou non. Mes lives à moi ont lieu en général le <b>lundi, mercredi et vendredi</b>, le matin (8h-11h) ou l'après-midi (14h-18h), sur le jeu du moment : Elite Dangerous, Warframe, Wakfu, Path of Exile… Les horaires exacts de la semaine sont dans le planning ci-dessus.</p>
     </div>
   </details>
 
@@ -299,7 +301,7 @@
   <div class="liens">
     <a class="lien" href="https://www.tiktok.com/@faytuan?lang=fr" target="_blank" rel="noopener"><svg class="i"><use href="#tiktok"/></svg><span>TikTok<small>Les meilleurs moments</small></span></a>
     <a class="lien" href="https://x.com/FayTuaNTtv" target="_blank" rel="noopener"><svg class="i"><use href="#x"/></svg><span>X<small>Annonces</small></span></a>
-    <a class="lien large" href="https://livio-ochre.vercel.app/" target="_blank" rel="noopener"><svg class="i"><use href="#lien"/></svg><span>Mon site<small>livio-ochre.vercel.app</small></span></a>
+    <a class="lien large" href="https://livio-ochre.vercel.app/share.html?t=a9519266-d1f8-478b-bd39-600f70a86223" target="_blank" rel="noopener"><svg class="i"><use href="#agenda"/></svg><span>Planning visuel de la semaine<small>Mes lives et ceux d'Elyne, mis à jour chaque semaine</small></span></a>
   </div>
 
   <footer>Faytuan &amp; Elyne</footer>
@@ -313,6 +315,7 @@
   var CHAINE = "faytuan";
   var HEURE = 19, MINUTE = 30;                       // heure des streams (Paris)
   var JEUX = { 1: "osu!", 2: "Slay the Spire 2", 3: "osu!", 4: "Slay the Spire 2", 5: "osu!", 6: "osu!" };  // 0 = dimanche (pas de stream)
+  var FAYTUAN = { 1: "matin ou après-midi", 3: "matin ou après-midi", 5: "matin ou après-midi" };   // en général ; le détail est dans le planning visuel
   var PHOTOS = [];   // ex. ["images/insta/1.jpg", "images/insta/2.jpg", ...] : tes propres photos, 6 ou 9 de préférence
   var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   // ------------------------------------------------------------------------------------------
@@ -333,10 +336,10 @@
   // planning
   var heureParis = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
   var aujourdhui = heureParis.getDay();
-  var lignes = [1, 2, 3, 4, 5, 6, 0].map(function (j) {
+  var lignes = ['<tr><td></td><td><b>Elyne</b> (soir)</td><td><b>Faytuan</b></td></tr>'].concat([1, 2, 3, 4, 5, 6, 0].map(function (j) {
     return '<tr class="' + (j === aujourdhui ? "aujourdhui" : "") + '"><td>' + JOURS[j][0].toUpperCase() + JOURS[j].slice(1) +
-           "</td><td>" + (JEUX[j] ? heure + " · " + JEUX[j] : "Repos") + "</td></tr>";
-  });
+           "</td><td>" + (JEUX[j] ? heure + " · " + JEUX[j] : "Repos") + "</td><td>" + (FAYTUAN[j] || "–") + "</td></tr>";
+  }));
   $("plan").innerHTML = lignes.join("");
 
   // prochain live
@@ -354,11 +357,11 @@
     if (!p) { $("prochain").textContent = ""; return; }
     var reste = Math.round((p.quand - maintenant) / 60000);
     var texte;
-    if (reste <= 0) texte = "Live prévu en ce moment · <b>" + p.jeu + "</b>";
-    else if (reste < 60) texte = "Prochain live dans <b>" + reste + " min</b> · " + p.jeu;
-    else if (p.jour === 0) texte = "Prochain live <b>ce soir à " + heure + "</b> · " + p.jeu;
-    else if (p.jour === 1) texte = "Prochain live <b>demain à " + heure + "</b> · " + p.jeu;
-    else texte = "Prochain live <b>" + JOURS[p.quand.getDay()] + " à " + heure + "</b> · " + p.jeu;
+    if (reste <= 0) texte = "Live d'Elyne prévu en ce moment · <b>" + p.jeu + "</b>";
+    else if (reste < 60) texte = "Prochain live d'Elyne dans <b>" + reste + " min</b> · " + p.jeu;
+    else if (p.jour === 0) texte = "Prochain live d'Elyne <b>ce soir à " + heure + "</b> · " + p.jeu;
+    else if (p.jour === 1) texte = "Prochain live d'Elyne <b>demain à " + heure + "</b> · " + p.jeu;
+    else texte = "Prochain live d'Elyne <b>" + JOURS[p.quand.getDay()] + " à " + heure + "</b> · " + p.jeu;
     $("prochain").innerHTML = texte;
   }
   afficherProchain(); setInterval(afficherProchain, 30000);
